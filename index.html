@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imperial Treasures - 3D Palace Museum</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D virtual museum scene"></canvas>
+
+      <section class="hud" aria-label="Museum controls">
+        <div class="brand">
+          <span class="seal">宮</span>
+          <div>
+            <h1>Imperial Treasures</h1>
+            <p>Interactive 3D Palace Museum Gallery</p>
+          </div>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Gallery navigation">
+          <button class="tool active" data-zone="overview" title="Overview">Overview</button>
+          <button class="tool" data-zone="scrolls" title="Painting scrolls">Scrolls</button>
+          <button class="tool" data-zone="objects" title="Imperial objects">Objects</button>
+          <button class="tool" data-zone="ceramics" title="Ceramics">Ceramics</button>
+          <button id="audioToggle" class="icon-tool" title="Toggle ambient audio" aria-pressed="false">♪</button>
+        </div>
+      </section>
+
+      <aside class="info-panel" aria-live="polite">
+        <button id="closePanel" class="close" aria-label="Close artifact panel">×</button>
+        <p class="kicker">Selected Exhibit</p>
+        <h2 id="artifactTitle">Welcome</h2>
+        <p id="artifactEra">Move through the gallery</p>
+        <p id="artifactBody">
+          Click a highlighted exhibit to inspect its story. Drag to orbit, scroll to zoom, and use the navigation buttons to jump between gallery zones.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>Interaction</dt>
+            <dd id="artifactInteraction">Raycasting selection, animated focus, responsive camera.</dd>
+          </div>
+          <div>
+            <dt>HCI Focus</dt>
+            <dd id="artifactFocus">Exploratory learning in a spatial cultural heritage interface.</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <nav class="exhibit-list" aria-label="Exhibit list">
+        <button data-artifact="qingming">Along the River During the Qingming Festival</button>
+        <button data-artifact="rivers">A Thousand Li of Rivers and Mountains</button>
+        <button data-artifact="vase">Qianlong Multi-Glaze Vase</button>
+        <button data-artifact="cup">Gold Cup of Eternal Stability</button>
+        <button data-artifact="bronze">Ritual Bronze Vessel</button>
+      </nav>
+
+      <div class="help">
+        <span>Drag</span> rotate view
+        <span>Wheel</span> zoom
+        <span>Click</span> inspect
+      </div>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
